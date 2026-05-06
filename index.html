@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checklist — Releasing a Song</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --surface2: #1e1e1e;
+      --border: #2a2a2a;
+      --accent: #e8ff47;
+      --accent2: #ff4766;
+      --text: #e8e8e8;
+      --muted: #666;
+      --done-text: #444;
+      --radius: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 60px 20px 100px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    /* Header */
+    .header {
+      margin-bottom: 56px;
+      position: relative;
+    }
+
+    .header::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 3px;
+      background: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 10vw, 80px);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .header h1 span {
+      color: var(--accent);
+    }
+
+    .header .subtitle {
+      margin-top: 14px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .progress-bar-wrap {
+      margin-top: 24px;
+      height: 2px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.4s ease;
+      border-radius: 2px;
+    }
+
+    .progress-label {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .progress-label span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tag {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--bg);
+      background: var(--accent);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    .section-tag.promo {
+      background: var(--accent2);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      color: var(--text);
+    }
+
+    .section-count {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Checklist items */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 13px 16px;
+      background: var(--surface);
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .checklist li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--border);
+      transition: background 0.2s;
+    }
+
+    .checklist li:hover {
+      background: var(--surface2);
+      border-color: var(--border);
+    }
+
+    .checklist li:hover::before {
+      background: var(--accent);
+    }
+
+    .checklist li.done {
+      opacity: 0.45;
+    }
+
+    .checklist li.done::before {
+      background: var(--accent);
+    }
+
+    .checklist li.done .item-text {
+      text-decoration: line-through;
+      color: var(--done-text);
+    }
+
+    /* Custom checkbox */
+    .cb {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 3px;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s, background 0.15s;
+      position: relative;
+    }
+
+    .checklist li.done .cb {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .cb svg {
+      width: 11px;
+      height: 11px;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .checklist li.done .cb svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .item-text {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    /* Sub-item (indented) */
+    .checklist li.sub {
+      margin-left: 28px;
+      background: transparent;
+      border-color: var(--border);
+    }
+
+    .checklist li.sub::before {
+      display: none;
+    }
+
+    .checklist li.sub .item-text {
+      font-size: 13.5px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: gap;
+    }
+
+    .reset-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--accent2);
+      color: var(--accent2);
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Confetti burst when all done */
+    .all-done-msg {
+      display: none;
+      text-align: center;
+      margin-top: 32px;
+      padding: 20px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      background: rgba(232,255,71,0.04);
+    }
+
+    .all-done-msg h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .all-done-msg p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .all-done-msg.visible {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Stagger load animation */
+    .checklist li {
+      animation: slideUp 0.3s ease both;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <h1>Releasing<br/><span>A Song</span></h1>
+    <p class="subtitle">Release Checklist</p>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <p class="progress-label"><span id="doneCount">0</span> / <span id="totalCount">0</span> tasks completed</p>
+  </header>
+
+  <!-- Section 1 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-tag">01</span>
+      <span class="section-title">The Officialities</span>
+      <span class="section-count" id="count-official"></span>
+    </div>
+    <ul class="checklist" id="official-list">
+      <li data-id="1"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Submit to EMU Bands before PRS</span></li>
+      <li data-id="2"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Ignore USP — EMU Bands provide one</span></li>
+      <li data-id="3"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Choose SESAC for USA licensing</span></li>
+      <li data-id="4"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Album Artwork Specifications</span></li>
+      <li data-id="5" class="sub"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">JPG file, minimum 3000×3000px, 300dpi, RGB colour mode</span></li>
+      <li data-id="6"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Use the Royalty Split Calculation</span></li>
+      <li data-id="7"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Submit to PRS</span></li>
+      <li data-id="19"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Register with UK Copyright Service or US Copyright Office</span></li>
+      <li data-id="20"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Set up distributor — DistroKid, TuneCore, or CD Baby</span></li>
+      <li data-id="21"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Register with PPL (UK recording rights)</span></li>
+      <li data-id="22"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Generate an ISRC code for the track</span></li>
+      <li data-id="23"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Set release date &amp; submit to distributor (7–14 days minimum in advance)</span></li>
+    </ul>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-tag promo">02</span>
+      <span class="section-title">The Promotion</span>
+      <span class="section-count" id="count-promo"></span>
+    </div>
+    <ul class="checklist" id="promo-list">
+      <li data-id="8"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Make a video</span></li>
+      <li data-id="9"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Upload audio to Bandcamp (Free DL)</span></li>
+      <li data-id="10"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Upload audio to Soundcloud (Links to Bandcamp)</span></li>
+      <li data-id="11"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Share Soundcloud audio on Facebook + Twitter</span></li>
+      <li data-id="12"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Edit Visualiser — YouTube gets an outro</span></li>
+      <li data-id="13"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Facebook gets a different outro</span></li>
+      <li data-id="14"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Square format version for Instagram</span></li>
+      <li data-id="15"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Upload visualiser video to YouTube</span></li>
+      <li data-id="16"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Post on relevant subreddits</span></li>
+      <li data-id="17"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Post video everywhere</span></li>
+      <li data-id="18"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Post Album Art to photo albums — FB & Tumblr</span></li>
+    </ul>
+  </div>
+
+  <div class="all-done-msg" id="allDone">
+    <h2>🎵 Ready to Release!</h2>
+    <p>All tasks complete. Time to share your music with the world.</p>
+  </div>
+
+  <footer class="footer">
+    <button class="reset-btn" id="resetBtn">Reset all</button>
+    <span class="footer-note">Click any task to mark complete</span>
+  </footer>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'song-release-checklist';
+  const allItems = document.querySelectorAll('.checklist li');
+  const progressBar = document.getElementById('progressBar');
+  const doneCount = document.getElementById('doneCount');
+  const totalCount = document.getElementById('totalCount');
+  const allDone = document.getElementById('allDone');
+
+  // Stagger animation delays
+  allItems.forEach((li, i) => {
+    li.style.animationDelay = `${i * 0.035}s`;
+  });
+
+  function getState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
+  }
+
+  function saveState(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function updateProgress() {
+    const total = allItems.length;
+    const done = document.querySelectorAll('.checklist li.done').length;
+    const pct = total ? (done / total) * 100 : 0;
+    progressBar.style.width = pct + '%';
+    doneCount.textContent = done;
+    totalCount.textContent = total;
+    allDone.classList.toggle('visible', done === total);
+    updateSectionCounts();
+  }
+
+  function updateSectionCounts() {
+    ['official', 'promo'].forEach(id => {
+      const list = document.getElementById(`${id}-list`);
+      const countEl = document.getElementById(`count-${id}`);
+      if (!list || !countEl) return;
+      const items = list.querySelectorAll('li');
+      const done = list.querySelectorAll('li.done').length;
+      countEl.textContent = `${done}/${items.length}`;
+    });
+  }
+
+  function applyState() {
+    const state = getState();
+    allItems.forEach(li => {
+      li.classList.toggle('done', !!state[li.dataset.id]);
+    });
+    updateProgress();
+  }
+
+  allItems.forEach(li => {
+    li.addEventListener('click', () => {
+      const state = getState();
+      const id = li.dataset.id;
+      state[id] = !state[id];
+      saveState(state);
+      li.classList.toggle('done', !!state[id]);
+      updateProgress();
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    localStorage.removeItem(STORAGE_KEY);
+    allItems.forEach(li => li.classList.remove('done'));
+    updateProgress();
+  });
+
+  totalCount.textContent = allItems.length;
+  applyState();
+</script>
+</body>
+</html>
