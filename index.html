@@ -234,6 +234,22 @@
       transition: color 0.2s;
     }
 
+    .item-text a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: rgba(232,255,71,0.35);
+      text-underline-offset: 2px;
+      transition: text-decoration-color 0.15s, color 0.15s;
+    }
+
+    .item-text a:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    .checklist li.done .item-text a {
+      color: var(--done-text);
+    }
+
     /* Sub-item (indented) */
     .checklist li.sub {
       margin-left: 28px;
@@ -350,16 +366,15 @@
       <span class="section-count" id="count-official"></span>
     </div>
     <ul class="checklist" id="official-list">
-      <li data-id="1"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Submit to EMU Bands before PRS</span></li>
-      <li data-id="2"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Ignore USP — EMU Bands provide one</span></li>
+      <li data-id="1"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Submit to <a href="https://www.emubands.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">EMU Bands</a> before PRS</span></li>
+      <li data-id="2"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Ignore USP — <a href="https://www.emubands.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">EMU Bands</a> provide one</span></li>
       <li data-id="3"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Choose SESAC for USA licensing</span></li>
       <li data-id="4"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Album Artwork Specifications</span></li>
       <li data-id="5" class="sub"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">JPG file, minimum 3000×3000px, 300dpi, RGB colour mode</span></li>
-      <li data-id="6"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Use the Royalty Split Calculation</span></li>
-      <li data-id="7"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Submit to PRS</span></li>
-      <li data-id="19"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Register with UK Copyright Service or US Copyright Office</span></li>
-      <li data-id="20"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Set up distributor — DistroKid, TuneCore, or CD Baby</span></li>
-      <li data-id="21"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Register with PPL (UK recording rights)</span></li>
+      <li data-id="6"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Use the <a href="https://kay-who-codes.github.io/TS-Song-Royalties-Calculator/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Royalty Split Calculation</a></span></li>
+      <li data-id="7"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Submit to <a href="https://www.prsformusic.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">PRS</a></span></li>
+      <li data-id="19"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Register with UK Copyright Service</span></li>
+      <li data-id="21"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Register with <a href="https://www.ppluk.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">PPL</a> (UK recording rights)</span></li>
       <li data-id="22"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Generate an ISRC code for the track</span></li>
       <li data-id="23"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Set release date &amp; submit to distributor (7–14 days minimum in advance)</span></li>
     </ul>
@@ -374,16 +389,16 @@
     </div>
     <ul class="checklist" id="promo-list">
       <li data-id="8"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Make a video</span></li>
-      <li data-id="9"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Upload audio to Bandcamp (Free DL)</span></li>
-      <li data-id="10"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Upload audio to Soundcloud (Links to Bandcamp)</span></li>
-      <li data-id="11"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Share Soundcloud audio on Facebook + Twitter</span></li>
-      <li data-id="12"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Edit Visualiser — YouTube gets an outro</span></li>
-      <li data-id="13"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Facebook gets a different outro</span></li>
+      <li data-id="9"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Upload audio to <a href="https://bandcamp.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Bandcamp</a> (Free DL)</span></li>
+      <li data-id="10"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Upload audio to <a href="https://soundcloud.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Soundcloud</a> (Links to Bandcamp)</span></li>
+      <li data-id="11"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Share Soundcloud audio on <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Facebook</a> + <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Twitter/X</a></span></li>
+      <li data-id="12"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Edit Visualiser — <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">YouTube</a> gets an outro</span></li>
+      <li data-id="13"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text"><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Facebook</a> gets a different outro</span></li>
       <li data-id="14"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Square format version for Instagram</span></li>
-      <li data-id="15"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Upload visualiser video to YouTube</span></li>
-      <li data-id="16"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Post on relevant subreddits</span></li>
+      <li data-id="15"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Upload visualiser video to <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">YouTube</a></span></li>
+      <li data-id="16"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Post on relevant <a href="https://reddit.com/r/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">subreddits</a></span></li>
       <li data-id="17"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Post video everywhere</span></li>
-      <li data-id="18"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Post Album Art to photo albums — FB & Tumblr</span></li>
+      <li data-id="18"><span class="cb"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-text">Post Album Art to photo albums — <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">FB</a> &amp; <a href="https://www.tumblr.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Tumblr</a></span></li>
     </ul>
   </div>
 
@@ -451,7 +466,8 @@
   }
 
   allItems.forEach(li => {
-    li.addEventListener('click', () => {
+    li.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') return;
       const state = getState();
       const id = li.dataset.id;
       state[id] = !state[id];
